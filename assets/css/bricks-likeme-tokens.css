@@ -1,0 +1,111 @@
+/*
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ * Bricks Likeme — Zero-Specificity Fluid Design-System Token Layer.
+ *
+ * Enqueued ONLY when no external utility CSS framework is detected.
+ * Every rule is wrapped in :where(...) (0,0,0 specificity) so any site theme,
+ * global stylesheet, or Bricks element control overrides it effortlessly.
+ */
+
+:where(:root) {
+  /* Fluid spacing scale (320px -> 1280px) */
+  --space-3xs: clamp(0.45rem, 0.42rem + 0.15vw, 0.5625rem);
+  --space-2xs: clamp(0.65rem, 0.6rem + 0.25vw, 0.85rem);
+  --space-xs: clamp(0.85rem, 0.78rem + 0.35vw, 1.125rem);
+  --space-s: clamp(1.05rem, 0.95rem + 0.5vw, 1.4rem);
+  --space-m: clamp(1.35rem, 1.15rem + 0.9vw, 2rem);
+  --space-l: clamp(1.75rem, 1.4rem + 1.6vw, 2.85rem);
+  --space-xl: clamp(2.25rem, 1.7rem + 2.5vw, 4rem);
+  --space-xxl: clamp(2.75rem, 2rem + 3.5vw, 5.25rem);
+
+  /* Fluid section vertical rhythm */
+  --section-space-xs: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem);
+  --section-space-s: clamp(2.5rem, 2rem + 2.25vw, 4rem);
+  --section-space-m: clamp(3.25rem, 2.5rem + 3.5vw, 5.5rem);
+  --section-space-l: clamp(4.25rem, 3.2rem + 4.75vw, 7.5rem);
+  --section-space-xl: clamp(5rem, 3.75rem + 5.75vw, 9rem);
+  --section-space-xxl: clamp(6rem, 4.5rem + 6.75vw, 10.5rem);
+
+  /* Fluid layout gutters & container widths */
+  --gutter: clamp(1.25rem, 1rem + 1vw, 2rem);
+  --grid-gap: clamp(1.25rem, 1rem + 1vw, 2rem);
+  --content-gap: clamp(1.25rem, 1rem + 1vw, 2rem);
+  --container-gap: clamp(1.25rem, 1rem + 1vw, 2rem);
+  --content-width: 1200px;
+  --width-s: 640px;
+  --width-m: 960px;
+  --width-l: 1200px;
+  --width-xl: 1366px;
+
+  /* Fluid typography scale (phone-safe at 375px) */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+  --text-s: clamp(0.875rem, 0.84rem + 0.16vw, 0.9375rem);
+  --text-m: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-l: clamp(1.125rem, 1.05rem + 0.35vw, 1.35rem);
+  --text-xl: clamp(1.35rem, 1.2rem + 0.65vw, 1.75rem);
+  --text-xxl: clamp(1.65rem, 1.35rem + 1.2vw, 2.35rem);
+  --h1: clamp(1.85rem, 1.4rem + 2.1vw, 3.1rem);
+  --h2: clamp(1.5rem, 1.2rem + 1.3vw, 2.35rem);
+  --h3: clamp(1.25rem, 1.08rem + 0.75vw, 1.75rem);
+  --h4: clamp(1.125rem, 1.02rem + 0.4vw, 1.35rem);
+  --h5: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+  --h6: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+
+  /* Border radii */
+  --radius-xs: 4px;
+  --radius-s: 6px;
+  --radius-m: 8px;
+  --radius: 8px;
+  --radius-l: 12px;
+  --radius-xl: 16px;
+
+  /* Standard grids & zero-breakpoint self-safe Auto-Grids */
+  --grid-1: minmax(0, 1fr);
+  --grid-2: repeat(2, minmax(0, 1fr));
+  --grid-3: repeat(3, minmax(0, 1fr));
+  --grid-4: repeat(4, minmax(0, 1fr));
+  --grid-5: repeat(5, minmax(0, 1fr));
+  --grid-6: repeat(6, minmax(0, 1fr));
+  --grid-auto-2: repeat(auto-fit, minmax(min(100%, max(calc((var(--content-width, 1200px) - 1 * var(--grid-gap, 24px)) / 2 * 0.7), (100% - 1 * var(--grid-gap, 24px)) / 2)), 1fr));
+  --grid-auto-3: repeat(auto-fit, minmax(min(100%, max(calc((var(--content-width, 1200px) - 2 * var(--grid-gap, 24px)) / 3 * 0.7), (100% - 2 * var(--grid-gap, 24px)) / 3)), 1fr));
+  --grid-auto-4: repeat(auto-fit, minmax(min(100%, max(calc((var(--content-width, 1200px) - 3 * var(--grid-gap, 24px)) / 4 * 0.7), (100% - 3 * var(--grid-gap, 24px)) / 4)), 1fr));
+  --grid-auto-5: repeat(auto-fit, minmax(min(100%, max(calc((var(--content-width, 1200px) - 4 * var(--grid-gap, 24px)) / 5 * 0.7), (100% - 4 * var(--grid-gap, 24px)) / 5)), 1fr));
+  --grid-auto-6: repeat(auto-fit, minmax(min(100%, max(calc((var(--content-width, 1200px) - 5 * var(--grid-gap, 24px)) / 6 * 0.7), (100% - 5 * var(--grid-gap, 24px)) / 6)), 1fr));
+
+  /* Safe neutral & surface fallbacks */
+  --white: #ffffff;
+  --black: #0f172a;
+  --shade-white: #ffffff;
+  --shade-black: #0f172a;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-light: #60a5fa;
+  --primary-ultra-light: #eff6ff;
+  --primary-dark: #1e40af;
+  --primary-ultra-dark: #1e3a8a;
+  --base: #0f172a;
+  --base-light: #475569;
+  --base-ultra-light: #f8fafc;
+  --base-dark: #0f172a;
+  --base-ultra-dark: #020617;
+  --neutral: #64748b;
+  --neutral-ultra-light: #f8fafc;
+  --neutral-light: #e2e8f0;
+  --neutral-semi-light: #cbd5e1;
+  --neutral-semi-dark: #475569;
+  --neutral-dark: #334155;
+  --neutral-ultra-dark: #0f172a;
+  --text-dark: #0f172a;
+  --text-dark-muted: #475569;
+  --text-light: #ffffff;
+  --text-light-muted: #cbd5e1;
+  --bg-light: #ffffff;
+  --bg-dark: #0f172a;
+  --border-light: #e2e8f0;
+  --border-dark: #334155;
+}
+
+:where(section.brxe-section) {
+  margin-block: 0;
+  overflow-x: clip;
+}
