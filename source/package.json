@@ -1,0 +1,13 @@
+{
+  "name": "bricks-likeme-source",
+  "private": true,
+  "version": "1.0.42",
+  "description": "Human-readable source code for the Bricks Likeme WordPress plugin editor panel",
+  "license": "GPL-2.0-or-later",
+  "packageManager": "pnpm@8.15.0",
+  "scripts": {
+    "build:core": "pnpm --filter @bricks-likeme/core build",
+    "build:ui": "pnpm --filter @bricks-likeme/ui-react build"
+  },
+  "engines": { "node": ">=18.0.0" }
+}

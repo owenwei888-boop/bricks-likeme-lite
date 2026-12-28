@@ -1,0 +1,44 @@
+{
+  "name": "@bricks-likeme/ui-react",
+  "version": "1.0.0",
+  "description": "Shared React UI for Bricks Likeme",
+  "license": "GPL-2.0-or-later",
+  "type": "module",
+  "main": "./dist/bricks-likeme-panel.js",
+  "style": "./dist/bricks-likeme-panel.css",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/bricks-likeme-panel.css"
+  },
+  "scripts": {
+    "build": "vite build && vite build --config vite.esm.config.ts && tsc -p tsconfig.build.json",
+    "dev": "vite build --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "dependencies": {
+    "@bricks-likeme/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.4.2",
+    "@testing-library/react": "^15.0.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/react": "^18.2.66",
+    "@types/react-dom": "^18.2.22",
+    "@vitejs/plugin-react": "^4.2.1",
+    "jsdom": "^24.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "typescript": "^5.4.5",
+    "vite": "^5.2.0",
+    "vitest": "^1.6.0"
+  }
+}

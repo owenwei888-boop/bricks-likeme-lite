@@ -1,5 +1,5 @@
 === Bricks Likeme ===
-Contributors: owenwei888-boop
+Contributors: owenwei90
 Tags: bricks, builder, ai, html, converter
 Requires at least: 5.8
 Tested up to: 6.9

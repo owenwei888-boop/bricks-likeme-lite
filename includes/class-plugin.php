@@ -9,16 +9,6 @@ require_once BRICKS_LIKEME_PLUGIN_DIR . 'includes/class-bricks-detector.php';
 require_once BRICKS_LIKEME_PLUGIN_DIR . 'includes/class-admin-settings.php';
 require_once BRICKS_LIKEME_PLUGIN_DIR . 'includes/class-assets.php';
 require_once BRICKS_LIKEME_PLUGIN_DIR . 'includes/class-rest-proxy.php';
-// License system and the GitHub-release updater are Pro-build only — the lite
-// build (WP.org) omits these files entirely, guarded by BRICKS_LIKEME_LITE so
-// requires never fire (class-updater.php / class-license*.php are deleted
-// from the lite zip by build-wp-plugin-lite.sh).
-if (!BRICKS_LIKEME_LITE) {
-    require_once BRICKS_LIKEME_PLUGIN_DIR . 'includes/class-license.php';
-    require_once BRICKS_LIKEME_PLUGIN_DIR . 'includes/class-license-rest.php';
-    require_once BRICKS_LIKEME_PLUGIN_DIR . 'includes/class-updater.php';
-}
-
 /**
  * Main plugin class (singleton).
  */
@@ -49,22 +39,6 @@ final class BricksLikeme_Plugin {
         // "Settings" quick link on the Plugins-screen row (next to Deactivate).
         add_filter('plugin_action_links_' . BRICKS_LIKEME_PLUGIN_BASENAME, [BricksLikeme_Admin_Settings::class, 'plugin_action_links']);
         add_action('rest_api_init', [BricksLikeme_REST_Proxy::class, 'register_routes']);
-        if (!BRICKS_LIKEME_LITE) {
-            add_action('rest_api_init', [BricksLikeme_License_Rest::class, 'register']);
-
-            // License 24h verify cron — schedules on activate(), runs on daily cron tick.
-            add_action('brickslikeme_license_verify', [BricksLikeme_License::class, 'verify_remote']);
-        }
-
-        // GitHub-release updater is Pro-build only. The lite build (WP.org)
-        // must not self-check for updates: (a) WP.org rules forbid bypassing
-        // the official directory update flow, and (b) PHP version_compare
-        // treats '1.9.9-lite' as a PRE-RELEASE of '1.9.9', so lite installs
-        // would be silently "upgraded" to the full Pro zip. The class file
-        // itself is not shipped in lite (see the require guard above).
-        if (is_admin() && !BRICKS_LIKEME_LITE) {
-            new BricksLikeme_Updater();
-        }
     }
 
     /**
@@ -85,19 +59,12 @@ final class BricksLikeme_Plugin {
                 'contributor' => false,
             ]);
         }
-        if (!BRICKS_LIKEME_LITE) {
-            BricksLikeme_License::schedule_cron();
-        }
     }
 
     /**
-     * Deactivation hook: clear license cron but keep options (and license record)
-     * so reactivation restores everything cleanly.
+     * Deactivation hook: options are kept so reactivation restores them.
      */
     public static function deactivate(): void {
-        if (!BRICKS_LIKEME_LITE) {
-            BricksLikeme_License::unschedule_cron();
-        }
     }
 
     /**

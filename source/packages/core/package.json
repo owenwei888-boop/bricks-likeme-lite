@@ -1,0 +1,36 @@
+{
+  "name": "@bricks-likeme/core",
+  "version": "1.0.0",
+  "description": "Shared core: Bricks JSON schema, HTML→Bricks converter, AI generator",
+  "license": "GPL-2.0-or-later",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "posthtml": "^0.16.2",
+    "postcss": "^8.4.38",
+    "zod": "^3.23.8",
+    "jimp": "^0.22.12"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.0",
+    "tsup": "^8.0.2",
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0"
+  }
+}

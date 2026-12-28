@@ -75,10 +75,6 @@ class BricksLikeme_Admin_Settings {
         $usage_total = get_option('brickslikeme_usage_total', '0');
         $usage_month_total = get_option('brickslikeme_usage_month_total', '0');
         $usage_month = get_option('brickslikeme_usage_month', gmdate('Y-m'));
-        // Intentionally NOT read into the value attribute: the token field is
-        // always rendered empty and only saved when the admin pastes a new one.
-        $github_token_set = get_option('brickslikeme_github_token', '') !== '';
-
         $wp_roles = wp_roles()->roles;
 
         // AUTH_KEY rotation detector: if an API key is stored but decrypt()
@@ -171,19 +167,6 @@ class BricksLikeme_Admin_Settings {
                         <td><code><?php echo esc_html(number_format_i18n((int) $usage_month_total)); ?></code> (<?php echo esc_html($usage_month); ?>)</td>
                     </tr>
                 </table>
-
-                <?php if (!BRICKS_LIKEME_LITE) : ?>
-                <h2 class="title"><?php esc_html_e('Advanced', 'bricks-likeme'); ?></h2>
-                <table class="form-table" role="presentation">
-                    <tr>
-                        <th scope="row"><label for="github_token"><?php esc_html_e('GitHub Token (optional)', 'bricks-likeme'); ?></label></th>
-                        <td>
-                            <input name="github_token" type="password" id="github_token" value="" class="regular-text" autocomplete="off" placeholder="<?php echo $github_token_set ? esc_attr__('&bull;&bull;&bull; token saved &bull;&bull;&bull;', 'bricks-likeme') : 'ghp_...'; ?>" />
-                            <p class="description"><?php esc_html_e('Optional. Lifts GitHub API rate limit from 60/hour to 5,000/hour for plugin update checks. Leave blank to keep using the public limit. Token is sent only to api.github.com.', 'bricks-likeme'); ?></p>
-                        </td>
-                    </tr>
-                </table>
-                <?php endif; ?>
 
                 <?php submit_button(__('Save Changes', 'bricks-likeme')); ?>
             </form>
@@ -528,27 +511,6 @@ class BricksLikeme_Admin_Settings {
             $roles_out[$role_id] = !empty($roles_in[$role_id]);
         }
         update_option('brickslikeme_roles', $roles_out);
-
-        // Optional GitHub token. Field is always empty in HTML — only save
-        // when the admin actually types/pastes a new token. An empty submit
-        // preserves the previously stored value.
-        // 1.0.12 (review P2): stored AES-encrypted like the global API key
-        // (same AUTH_KEY-derived cipher). Before this the PAT sat in
-        // wp_options as plaintext while the AI key got encryption — a DB
-        // dump handed over the one credential that can read the private
-        // release repo. Updater reads it back via decrypt() with a legacy
-        // plaintext fallback.
-        if (isset($_POST['github_token']) && is_string($_POST['github_token'])) {
-            $token = trim(sanitize_text_field(wp_unslash($_POST['github_token'])));
-            if ($token !== '') {
-                $enc = self::encrypt($token);
-                if ($enc === '') {
-                    $errors[] = __('Could not encrypt the GitHub token: AUTH_KEY missing or openssl extension failed. Token was NOT saved.', 'bricks-likeme');
-                } else {
-                    update_option('brickslikeme_github_token', $enc);
-                }
-            }
-        }
 
         return $errors;
     }
