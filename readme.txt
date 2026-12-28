@@ -17,6 +17,10 @@ Bricks Likeme provides two core capabilities for Bricks Builder users:
 * **Convert HTML/CSS** to native Bricks Builder elements with one click
 * **AI-generate Bricks designs** from plain-English prompts using 32 BYOK providers — OpenAI, Anthropic, OpenRouter, DeepSeek, GLM, MiniMax (CN/International), MiniMax Token Plan (CN/International), Qwen, Gemini, Groq, xAI, Mistral, Moonshot AI (intl/CN), Together AI, NVIDIA NIM, Fireworks AI, Cerebras, Hugging Face, Z.AI Coding (intl/CN), Kimi For Coding, Vercel AI Gateway, Ant Ling, Qwen Token Plan (intl/CN), Xiaomi MiMo, and Xiaomi Token Plan (AMS/SGP/CN)
 
+= Source Code =
+
+The unminified source code for the compiled editor panel (assets/js/editor-panel.js) lives at https://github.com/owenwei888-boop/bricks-likeme-lite/tree/main/source (TypeScript/React packages core and ui-react). The PHP code ships unminified. License: GPL-2.0-or-later.
+
 = BYO API Key =
 
 No subscription required. Bring your own API key. Your key is stored locally (in your browser's localStorage by default) and never sent to any server except the AI provider you choose.
