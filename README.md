@@ -5,6 +5,7 @@
 - **Website:** [brickslikeme.com](https://brickslikeme.com)
 - **Features & Install Guide:** [brickslikeme.com/features#install](https://brickslikeme.com/features#install)
 - **Direct Zip Download:** [brickslikeme.com/download/lite](https://brickslikeme.com/download/lite)
+- **WordPress.org submission package (v1.0.42-lite):** [releases/bricks-likeme-1.0.42-lite.zip](releases/bricks-likeme-1.0.42-lite.zip)
 - **Support:** `support@brickslikeme.com`
 
 ---
